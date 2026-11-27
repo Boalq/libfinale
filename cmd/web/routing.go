@@ -8,8 +8,9 @@ import (
 func (app *application) router() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /view/{title}", app.view)
+	mux.HandleFunc("GET /viewall", app.viewall)
 	mux.HandleFunc("POST /add", app.createBookPost)
-	mux.HandleFunc("/delete/{id}", app.delete)
+	mux.HandleFunc("/delete/{title}", app.delete)
 
 	return mux
 }

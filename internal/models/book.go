@@ -33,23 +33,62 @@ func (b *BookModel) Insert(title string, desc string, author string, year int) e
 }
 
 // Query a Book PostgreSQL DB entry
-func (b *BookModel) Query(title string) error {
+func (b *BookModel) Get(title string) (Book, error) {
 	stmt := `SELECT * FROM book
 	WHERE title = $1;`
 
-	book := Book{}
+	bk := Book{}
 
 	row := b.DBconn.QueryRow(context.Background(), stmt, title)
-	err := row.Scan(&book.Title, &book.Description, &book.Author, &book.PublishYear)
+	err := row.Scan(&bk.Title, &bk.Description, &bk.Author, &bk.PublishYear)
 	if err != nil {
 		switch {
 		case errors.Is(err, pgx.ErrNoRows):
-			return NoEntryFound
+			return Book{}, NoEntryFound
 		default:
-			return err
+			return Book{}, err
 		}
 	}
 
-	b.Book = book
+	return bk, nil
+}
+
+// Query the whole rows of Books
+func (b *BookModel) QueryAll() ([]Book, error) {
+	stmt := `SELECT * FROM book;`
+
+	var bks []Book
+
+	rows, err := b.DBconn.Query(context.Background(), stmt)
+	if err != nil {
+		return nil, err
+	}
+
+	defer rows.Close()
+
+	for rows.Next() {
+		bk := Book{}
+
+		err = rows.Scan(&bk.Title, &bk.Description, &bk.Author, &bk.PublishYear)
+		if err != nil {
+			return nil, err
+		}
+
+		bks = append(bks, bk)
+	}
+
+	return bks, nil
+}
+
+// DELETE all entries that matches the title
+func (b *BookModel) Delete(title string) error {
+	stmt := `DELETE FROM book
+        WHERE title = $1;`
+
+	_, err := b.DBconn.Exec(context.Background(), stmt, title)
+	if err != nil {
+		return err
+	}
+
 	return nil
 }
