@@ -42,6 +42,7 @@ func (app *application) createBookPost(w http.ResponseWriter, r *http.Request) {
 	input, err := app.encodeJSON(body)
 	if err != nil {
 		app.clientError(w, err, http.StatusBadRequest)
+		return
 	}
 
 	err = app.model.Insert(input)
