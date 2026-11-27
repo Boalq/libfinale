@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"flag"
-	"log"
 	"log/slog"
 	"net/http"
 	"os"
@@ -26,7 +25,7 @@ func main() {
 
 	db, err := connectDB()
 	if err != nil {
-		log.Fatal(err)
+		logger.Error(err.Error())
 	}
 
 	app := &application{
@@ -34,16 +33,14 @@ func main() {
 		model:  &models.BookModel{DBconn: db},
 	}
 
-	//app.model.Insert("So good they can't ignore you", "A book about excellence", "Cal Newport", 2012)
-	app.model.Query("Mastery")
-
 	app.logger.Info("Server currently running", "port", *addr)
 	err = http.ListenAndServe(*addr, app.router())
 
-	app.logger.Error("Big aua", "error", err)
+	app.logger.Error(err.Error())
 	os.Exit(1)
 }
 
+// Connecting to DB & Checking the connection
 func connectDB() (*pgx.Conn, error) {
 	conn, err := pgx.Connect(context.Background(), "postgres://b@localhost/libfinale")
 	if err != nil {

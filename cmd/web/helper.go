@@ -2,6 +2,7 @@ package main
 
 import "net/http"
 
+// Centralized Error handliong for the http handlers
 func (app *application) serverError(w http.ResponseWriter, r *http.Request, err error) {
 	var (
 		method = r.Method

@@ -4,6 +4,7 @@ import (
 	"net/http"
 )
 
+// Routing of all http urls with a mux
 func (app *application) router() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /view/{title}", app.view)
