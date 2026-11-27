@@ -9,21 +9,33 @@ import (
 var counter = 0
 
 func (app *application) view(w http.ResponseWriter, r *http.Request) {
-	id, err := strconv.Atoi(r.PathValue("id"))
+	title := r.PathValue("title")
+
+	err := app.model.Query(title)
 	if err != nil {
 		app.serverError(w, r, err)
 		return
 	}
 
-	fmt.Fprintf(w, "Requested ID: %v", id)
+	fmt.Fprintf(w, "Title: %s \nAuthor: %s\nDescription: %s\nPublishing Year: %d",
+		app.model.Book.Title,
+		app.model.Book.Author,
+		app.model.Book.Description,
+		app.model.Book.PublishYear)
 }
 
-func (app *application) add(w http.ResponseWriter, r *http.Request) {
-	counter++
-	id := counter
+func (app *application) createBookPost(w http.ResponseWriter, r *http.Request) {
+	title := "Cant_Hurt_Me"
+	desc := "About David Goggins Life and how to defy the odds"
+	author := "David Goggins"
+	publishyr := 2018
 
-	fmt.Fprintf(w, "Added with the ID: %v", id)
+	app.model.Insert(title, desc, author, publishyr)
+
+	http.Redirect(w, r, fmt.Sprintf("/view/%s", title), http.StatusSeeOther)
 }
+
+// TODO VIEW ALL 
 
 func (app *application) delete(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
