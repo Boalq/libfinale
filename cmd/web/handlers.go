@@ -41,13 +41,14 @@ func (app *application) createBookPost(w http.ResponseWriter, r *http.Request) {
 
 	input, err := app.encodeJSON(body)
 	if err != nil {
-		app.clientError(w, err, http.StatusBadRequest)
+		app.clientError(w, r, err, http.StatusBadRequest)
 		return
 	}
 
 	err = app.model.Insert(input)
 	if err != nil {
 		app.serverError(w, r, err)
+		return
 	}
 
 	http.Redirect(w, r, fmt.Sprintf("/view/%s", input.Title), http.StatusSeeOther)
