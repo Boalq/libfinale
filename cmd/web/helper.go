@@ -2,8 +2,10 @@ package main
 
 import (
 	"bytes"
+	"encoding/json/v2"
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/boalq/libfinale/internal/models"
 )
@@ -17,6 +19,11 @@ func (app *application) serverError(w http.ResponseWriter, r *http.Request, err 
 
 	app.logger.Error(err.Error(), "method", method, "uri", uri)
 	http.Error(w, err.Error(), http.StatusInternalServerError)
+}
+
+func (app *application) clientError(w http.ResponseWriter, err error, code int) {
+	app.logger.Error(err.Error())
+	http.Error(w, err.Error(), code)
 }
 
 // Helper function to build a string of x list of books
@@ -35,4 +42,20 @@ func (app *application) listBooks(booklist []models.Book) string {
 	fmt.Fprint(&buffer, "-----------")
 
 	return buffer.String()
+}
+
+func (app *application) encodeJSON(in []byte) (models.Book, error){
+	var bk models.Book
+
+	err := json.Unmarshal(in, &bk)
+	if err != nil {
+		return models.Book{}, err
+	}
+
+	if bk.Title == "" || bk.Author == "" || bk.PublishYear < 1 {
+		return models.Book{}, models.InvalidInput
+	}
+
+	bk.Title = strings.ReplaceAll(bk.Title, " ", "_")
+	return bk, nil
 }

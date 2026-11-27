@@ -8,10 +8,10 @@ import (
 )
 
 type Book struct {
-	Title       string
-	Description string
-	Author      string
-	PublishYear int
+	Title       string `json:"title"`
+	Description string `json:"desc"`
+	Author      string `json:"author"`
+	PublishYear int    `json:"pubyear"`
 }
 
 // Model for SQL actions
@@ -21,11 +21,11 @@ type BookModel struct {
 }
 
 // Insert Book in to PostgreSQL DB
-func (b *BookModel) Insert(title string, desc string, author string, year int) error {
+func (b *BookModel) Insert(bk Book) error {
 	stmt := `INSERT INTO book (title, description, author, year) 
 	VALUES ($1, $2, $3, $4);`
 
-	_, err := b.DBconn.Exec(context.Background(), stmt, title, desc, author, year)
+	_, err := b.DBconn.Exec(context.Background(), stmt, bk.Title, bk.Description, bk.Author, bk.PublishYear)
 	if err != nil {
 		return err
 	}

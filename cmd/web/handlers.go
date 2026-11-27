@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 
 	"github.com/boalq/libfinale/internal/models"
@@ -32,18 +33,23 @@ func (app *application) view(w http.ResponseWriter, r *http.Request) {
 
 // A Mock Book Entry
 func (app *application) createBookPost(w http.ResponseWriter, r *http.Request) {
-	title := "Cant_Hurt_Me"
-	desc := "About David Goggins Life and how to defy the odds"
-	author := "David Goggins"
-	publishyr := 2018
-
-	err := app.model.Insert(title, desc, author, publishyr)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		app.serverError(w, r, err)
 		return
 	}
 
-	http.Redirect(w, r, fmt.Sprintf("/view/%s", title), http.StatusSeeOther)
+	input, err := app.encodeJSON(body)
+	if err != nil {
+		app.clientError(w, err, http.StatusBadRequest)
+	}
+
+	err = app.model.Insert(input)
+	if err != nil {
+		app.serverError(w, r, err)
+	}
+
+	http.Redirect(w, r, fmt.Sprintf("/view/%s", input.Title), http.StatusSeeOther)
 }
 
 // View all existing books in DB
