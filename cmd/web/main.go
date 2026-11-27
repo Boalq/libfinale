@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"flag"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"os"
@@ -19,13 +20,15 @@ type application struct {
 
 func main() {
 	addr := flag.String("addr", ":4040", "HTTP Port for (local)host")
+	user := flag.String("dbuser", "b", "Postgres role login name")
 	flag.Parse()
 
 	logger := slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{}))
 
-	db, err := connectDB()
+	db, err := connectDB(*user)
 	if err != nil {
 		logger.Error(err.Error())
+		os.Exit(1)
 	}
 
 	app := &application{
@@ -41,8 +44,9 @@ func main() {
 }
 
 // Connecting to DB & Checking the connection
-func connectDB() (*pgx.Conn, error) {
-	conn, err := pgx.Connect(context.Background(), "postgres://b@localhost/libfinale")
+func connectDB(user string) (*pgx.Conn, error) {
+	connStr := fmt.Sprintf("postgres://%s@localhost/libfinale", user)
+	conn, err := pgx.Connect(context.Background(), connStr)
 	if err != nil {
 		return nil, err
 	}
