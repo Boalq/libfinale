@@ -9,7 +9,6 @@ import (
 	"github.com/boalq/libfinale/internal/models"
 )
 
-var counter = 0
 
 // View a single book entry in DB
 func (app *application) view(w http.ResponseWriter, r *http.Request) {
