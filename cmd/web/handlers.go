@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"net/http"
@@ -55,20 +54,7 @@ func (app *application) viewall(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var buffer bytes.Buffer
-
-	fmt.Fprintf(&buffer, "List of all Books:\nTotal of %d Books\n", len(booklist))
-
-	fmt.Fprint(&buffer, "-----------\n")
-
-	for _, book := range booklist {
-		fmt.Fprintf(&buffer, "Title: %s | Description: %s | Author: %s | Publishing Year: %d\n",
-			book.Title, book.Description, book.Author, book.PublishYear)
-	}
-
-	fmt.Fprint(&buffer, "-----------")
-
-	fmt.Fprint(w, buffer.String())
+	fmt.Fprint(w, app.listBooks(booklist))
 }
 
 // Delete book
