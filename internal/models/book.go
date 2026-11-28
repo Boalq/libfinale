@@ -78,6 +78,11 @@ func (b *BookModel) QueryAll() ([]Book, error) {
 		bks = append(bks, bk)
 	}
 
+	err = rows.Err()
+	if err != nil {
+		return nil, err
+	}
+
 	return bks, nil
 }
 

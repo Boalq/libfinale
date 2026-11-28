@@ -1,6 +1,6 @@
 # libfinale
 
-A small JSON API for managing books, built in Go with PostgreSQL.
+A small concurrent JSON API for managing books, built in Go with PostgreSQL.
 ## Stack
 
 - **Go** (stdlib `net/http` with Go 1.22+ routing patterns)
