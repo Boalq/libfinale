@@ -44,7 +44,7 @@ func (app *application) listBooks(booklist []models.Book) string {
 	return buffer.String()
 }
 
-func (app *application) encodeJSON(in []byte) (models.Book, error){
+func (app *application) encodeJSON(in []byte) (models.Book, error) {
 	var bk models.Book
 
 	err := json.Unmarshal(in, &bk)

@@ -9,8 +9,7 @@ import (
 	"os"
 
 	"github.com/boalq/libfinale/internal/models"
-
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type application struct {
@@ -31,6 +30,8 @@ func main() {
 		os.Exit(1)
 	}
 
+	defer db.Close()
+
 	app := &application{
 		logger: logger,
 		model:  &models.BookModel{DBconn: db},
@@ -44,9 +45,9 @@ func main() {
 }
 
 // Connecting to DB & Checking the connection
-func connectDB(user string) (*pgx.Conn, error) {
+func connectDB(user string) (*pgxpool.Pool, error) {
 	connStr := fmt.Sprintf("postgres://%s@localhost/libfinale", user)
-	conn, err := pgx.Connect(context.Background(), connStr)
+	conn, err := pgxpool.New(context.Background(), connStr)
 	if err != nil {
 		return nil, err
 	}

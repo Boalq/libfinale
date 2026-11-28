@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type Book struct {
@@ -17,7 +18,7 @@ type Book struct {
 // Model for SQL actions
 type BookModel struct {
 	Book   Book
-	DBconn *pgx.Conn
+	DBconn *pgxpool.Pool
 }
 
 // Insert Book in to PostgreSQL DB
