@@ -5,6 +5,7 @@ A small concurrent JSON API for managing books, built in Go with PostgreSQL.
 
 - **Go** (stdlib `net/http` with Go 1.22+ routing patterns)
 - **PostgreSQL** via [pgx/v5](https://github.com/jackc/pgx)
+- **Docker / Compose** — containerized app + database, single-command startup
 - Structured logging with `log/slog`
 
 ## API
@@ -74,7 +75,7 @@ internal/models    PostgreSQL data layer (BookModel) + sentinel errors
 
 ## Changelog
 
-### v1.1
+### v1.1 (2026-12-10)
 
 - Dockerized the whole stack: `docker compose up --build` starts the API and a PostgreSQL 19 database — no local PostgreSQL installation required
 - Multi-stage Dockerfile: Go build stage, then a static binary on a `FROM scratch` image
