@@ -20,11 +20,12 @@ type application struct {
 func main() {
 	addr := flag.String("addr", ":4040", "HTTP Port for (local)host")
 	user := flag.String("dbuser", "b", "Postgres role login name")
+	host := flag.String("dbhost", "localhost", "Postgres Host IP")
 	flag.Parse()
 
 	logger := slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{}))
 
-	db, err := connectDB(*user)
+	db, err := connectDB(*user, *host)
 	if err != nil {
 		logger.Error(err.Error())
 		os.Exit(1)
@@ -45,8 +46,8 @@ func main() {
 }
 
 // Connecting to DB & Checking the connection
-func connectDB(user string) (*pgxpool.Pool, error) {
-	connStr := fmt.Sprintf("postgres://%s@localhost/libfinale", user)
+func connectDB(user, host string) (*pgxpool.Pool, error) {
+	connStr := fmt.Sprintf("postgres://%s@%s/libfinale", user, host)
 	conn, err := pgxpool.New(context.Background(), connStr)
 	if err != nil {
 		return nil, err

@@ -18,19 +18,28 @@ A small concurrent JSON API for managing books, built in Go with PostgreSQL.
 
 ## Run it
 
-Requires Go and a local PostgreSQL installation.
+Requires only Docker.
 
 ```sh
-./setup.sh                  # creates the DB + table (safe to re-run)
-go run ./cmd/web            # listens on :4040
+docker compose up --build   # app on :4040, postgres on the internal network
 ```
 
-Flags:
+Plain `docker compose up` reuses the last built image — pass `--build` after changing Go code.
 
-| Flag       | Default  | Description                     |
-| ---------- | -------- | ------------------------------- |
-| `-addr`    | `:4040`  | HTTP port the server listens on |
-| `-dbuser`  | `b`      | PostgreSQL role to connect as   |
+To reset the database (destroys all data and re-runs `init.sql`):
+
+```sh
+docker compose down -v
+docker compose up --build
+```
+
+Running the binary directly against a local PostgreSQL also works (e.g. `go run ./cmd/web`), but is not the supported path. Flags:
+
+| Flag       | Default     | Description                       |
+| ---------- | ----------- | --------------------------------- |
+| `-addr`    | `:4040`     | HTTP port the server listens on   |
+| `-dbuser`  | `b`         | PostgreSQL role to connect as     |
+| `-dbhost`  | `localhost` | PostgreSQL host to connect to     |
 
 Example: `go run ./cmd/web -addr :8080 -dbuser postgres`
 
@@ -54,7 +63,7 @@ Invalid input is rejected with `400` and a sentinel error; server faults return 
 
 ## Known limitations
 
-- The DB connection uses no password — it relies on local trust/peer auth for the `-dbuser` role (default: `b`).
+- The DB connection uses no password — the compose stack sets `POSTGRES_HOST_AUTH_METHOD: trust`, allowing passwordless logins on the internal Docker network. Fine for local development; do not ship this to production.
 
 ## Structure
 
@@ -62,3 +71,22 @@ Invalid input is rejected with `400` and a sentinel error; server faults return 
 cmd/web            HTTP server: routing, handlers, helpers
 internal/models    PostgreSQL data layer (BookModel) + sentinel errors
 ```
+
+## Changelog
+
+### v1.1
+
+- Dockerized the whole stack: `docker compose up --build` starts the API and a PostgreSQL 19 database — no local PostgreSQL installation required
+- Multi-stage Dockerfile: Go build stage, then a static binary on a `FROM scratch` image
+- The app now waits for the database to pass its `pg_isready` healthcheck before starting
+- Book data persists in a named volume; the schema is created automatically by `init.sql` on first launch
+- New `-dbhost` flag so the server can target any PostgreSQL host
+- Removed `setup.sh` — schema setup now lives in `init.sql` and the compose stack
+
+### v1.01 (2026-11-28)
+
+- Concurrency support, small bug fixes and formatting
+
+### v1.0 (2026-11-27)
+
+- Initial release: JSON API for managing books (`/add`, `/view/{title}`, `/viewall`, `/delete/{title}`) backed by PostgreSQL
