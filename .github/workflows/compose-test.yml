@@ -1,5 +1,8 @@
 name: Compose Test
-on: push
+on:
+  push: 
+    branches: 
+      - main
 
 jobs:
   Testing-Output:
@@ -22,5 +25,11 @@ jobs:
           --header "Content-Type: application/json" \
           --data '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'
 
+      - name: View Posted Book
+        run: echo $(curl curl http://localhost:4040/view/Deep_Work)
+
       - name: List All Books
         run: echo $(curl http://localhost:4040/viewall)
+
+      - name: Delete Boook
+        run: echo $(curl -X DELETE http://localhost:4040/delete/Deep_Work)
