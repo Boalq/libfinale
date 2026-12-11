@@ -20,7 +20,7 @@ jobs:
 
       - name: Post a Book
         run: |
-          curl --fsS --request POST \
+          curl -fsS --request POST \
           --url "http://localhost:4040/add" \
           --header "Content-Type: application/json" \
           --data '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'
