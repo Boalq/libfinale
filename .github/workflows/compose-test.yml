@@ -36,6 +36,6 @@ jobs:
 
       - name: Confirm Delete
         run: | 
-          RESPONSE=$(curl -fsS http://localhost:4040/view/Deep_Work)
+          RESPONSE=$(curl -fsS http://localhost:4040/viewall)
           echo $RESPONSE
           ! grep -q <<< $RESPONSE
