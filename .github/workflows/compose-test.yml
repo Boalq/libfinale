@@ -1,0 +1,24 @@
+name: Compose Test
+on: push
+
+jobs:
+  Testing-Output:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Copying Repo
+        uses: actions/checkout@v6.1.0
+
+      - name: Docker-Compose
+        uses: hoverkraft-tech/compose-action@v3.2.0
+        with:
+          down-flags: "-v"
+
+      - name: Post a Book
+        run: |
+          curl -d '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'\
+          -H "Content-Type: application/json"\
+          http://localhost:4040/add
+
+      - name: List All Books
+        run: echo $(curl http://localhost:4040/viewall)
