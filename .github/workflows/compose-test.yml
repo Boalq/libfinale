@@ -26,10 +26,16 @@ jobs:
           --data '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'
 
       - name: View Posted Book
-        run: curl http://localhost:4040/view/Deep_Work | grep "Deep_Work"
+        run: curl -fsS http://localhost:4040/view/Deep_Work | grep "Deep_Work"
 
       - name: List All Books
-        run: curl http://localhost:4040/viewall | grep "Deep_Work"
+        run: curl -fsS http://localhost:4040/viewall | grep "Deep_Work"
 
       - name: Delete Boook
-        run: curl -X DELETE http://localhost:4040/delete/Deep_Work | grep "removed"
+        run: curl -fsS -X DELETE http://localhost:4040/delete/Deep_Work | grep "removed"
+
+      - name: Confirm Delete
+        run: | 
+          RESPONSE=$(curl -fsS http://localhost:4040/view/Deep_Work)
+          echo $RESPONSE
+          ! grep -q <<< $RESPONSE
