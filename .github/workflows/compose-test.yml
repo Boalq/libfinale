@@ -17,9 +17,10 @@ jobs:
 
       - name: Post a Book
         run: |
-          curl -d '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'\
-          -H "Content-Type: application/json"\
-          http://localhost:4040/add
+          curl --request POST \
+          --url "http://localhost:4040/add" \
+          --header "Content-Type: application/json" \
+          --data '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'
 
       - name: List All Books
         run: echo $(curl http://localhost:4040/viewall)
