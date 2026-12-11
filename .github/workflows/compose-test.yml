@@ -12,6 +12,7 @@ jobs:
       - name: Docker-Compose
         uses: hoverkraft-tech/compose-action@v3.2.0
         with:
+          compose-file: ./compose.yml
           down-flags: "-v"
 
       - name: Post a Book
