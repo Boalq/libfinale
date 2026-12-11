@@ -1,4 +1,4 @@
-name: Simple Single Book Test
+name: Single Book Test (Docker Compose)
 on:
   push: 
     branches: 
