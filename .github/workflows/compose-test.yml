@@ -1,4 +1,4 @@
-name: Compose Test
+name: Simple Single Book Test
 on:
   push: 
     branches: 
@@ -26,10 +26,10 @@ jobs:
           --data '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'
 
       - name: View Posted Book
-        run: echo $(curl curl http://localhost:4040/view/Deep_Work)
+        run: curl http://localhost:4040/view/Deep_Work | grep "Deep_Work"
 
       - name: List All Books
-        run: echo $(curl http://localhost:4040/viewall)
+        run: curl http://localhost:4040/viewall | grep "Deep_Work"
 
       - name: Delete Boook
-        run: echo $(curl -X DELETE http://localhost:4040/delete/Deep_Work)
+        run: curl -X DELETE http://localhost:4040/delete/Deep_Work | grep "removed"
