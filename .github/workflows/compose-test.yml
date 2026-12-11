@@ -38,4 +38,4 @@ jobs:
         run: | 
           RESPONSE=$(curl -fsS http://localhost:4040/viewall)
           echo $RESPONSE
-          ! grep -q <<< $RESPONSE
+          ! grep -q "Deep_Work" <<< $RESPONSE
