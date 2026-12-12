@@ -1,4 +1,8 @@
 name: Single Book Test (Docker Compose)
+
+permissions: 
+  contents: read
+
 on:
   push: 
     branches: 
@@ -10,10 +14,11 @@ on:
 jobs:
   Testing-Output:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Copying Repo
-        uses: actions/checkout@v6.1.0
+        uses: actions/checkout@v7
 
       - name: Docker-Compose
         uses: hoverkraft-tech/compose-action@v3.2.0
@@ -23,7 +28,8 @@ jobs:
 
       - name: Post a Book
         run: |
-          curl -fsS --request POST \
+          curl -fsS --retry 5 --retry-delay 2 --retry-connrefused \
+          --request POST \
           --url "http://localhost:4040/add" \
           --header "Content-Type: application/json" \
           --data '{"title":"Deep Work","desc":"Rules for focused success","author":"Cal Newport","pubyear":2016}'
