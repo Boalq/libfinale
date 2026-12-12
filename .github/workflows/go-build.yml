@@ -2,7 +2,7 @@ name: Golang Build Check
 
 on:
   push:
-    branches: ["/feature/*"]
+    branches: ["feature/*"]
 
 jobs:
   build:
