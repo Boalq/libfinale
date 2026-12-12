@@ -45,7 +45,7 @@ func (b *BookModel) Get(title string) (Book, error) {
 	if err != nil {
 		switch {
 		case errors.Is(err, pgx.ErrNoRows):
-			return Book{}, NoEntryFound
+			return Book{}, ErrEntryFound
 		default:
 			return Book{}, err
 		}

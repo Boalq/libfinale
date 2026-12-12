@@ -53,7 +53,7 @@ func (app *application) encodeJSON(in []byte) (models.Book, error) {
 	}
 
 	if bk.Title == "" || bk.Author == "" || bk.PublishYear < 1 {
-		return models.Book{}, models.InvalidInput
+		return models.Book{}, models.ErrInvalidInput
 	}
 
 	bk.Title = strings.ReplaceAll(bk.Title, " ", "_")
