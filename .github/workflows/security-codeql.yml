@@ -1,22 +1,21 @@
-name: "CodeQL Advanced"
+name: "CodeQL Analysis"
 
 on:
   push:
+    branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '17 20 * * 2'
+    - cron: '0 21 * * 5'
 
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ${{ (matrix.language == 'go' && 'ubuntu-latest') || 'ubuntu-latest' }}
     permissions:
-      # required for all workflows
       security-events: write
       # required to fetch internal or private CodeQL packs
       packages: read
-      # only required for workflows in private repositories
       actions: read
       contents: read
 
