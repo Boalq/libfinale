@@ -16,7 +16,7 @@ func (app *application) view(w http.ResponseWriter, r *http.Request) {
 	bk, err := app.model.Get(title)
 	if err != nil {
 		switch {
-		case errors.Is(err, models.NoEntryFound):
+		case errors.Is(err, models.ErrEntryFound):
 			http.NotFound(w, r)
 		default:
 			app.serverError(w, r, err)

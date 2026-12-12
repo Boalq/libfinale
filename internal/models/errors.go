@@ -2,5 +2,5 @@ package models
 
 import "errors"
 
-var NoEntryFound = errors.New("The requested book does not exist")
-var InvalidInput = errors.New("Input is invalid.")
+var ErrEntryFound = errors.New("the requested book does not exist")
+var ErrInvalidInput = errors.New("input is invalid")
