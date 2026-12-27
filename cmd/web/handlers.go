@@ -11,6 +11,7 @@ import (
 
 // View a single book entry in DB
 func (app *application) view(w http.ResponseWriter, r *http.Request) {
+	app.metric.RequestCounter.Inc()
 	title := r.PathValue("title")
 
 	bk, err := app.model.Get(title)
@@ -33,6 +34,7 @@ func (app *application) view(w http.ResponseWriter, r *http.Request) {
 
 // A Mock Book Entry
 func (app *application) createBookPost(w http.ResponseWriter, r *http.Request) {
+	app.metric.RequestCounter.Inc()
 	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		app.serverError(w, r, err)
@@ -56,6 +58,7 @@ func (app *application) createBookPost(w http.ResponseWriter, r *http.Request) {
 
 // View all existing books in DB
 func (app *application) viewall(w http.ResponseWriter, r *http.Request) {
+	app.metric.RequestCounter.Inc()
 	booklist, err := app.model.QueryAll()
 	if err != nil {
 		app.serverError(w, r, err)
@@ -67,6 +70,7 @@ func (app *application) viewall(w http.ResponseWriter, r *http.Request) {
 
 // Delete book
 func (app *application) delete(w http.ResponseWriter, r *http.Request) {
+	app.metric.RequestCounter.Inc()
 	title := r.PathValue("title")
 
 	err := app.model.Delete(title)
